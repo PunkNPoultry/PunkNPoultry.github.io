@@ -1,5 +1,5 @@
 <% instagram = site.metadata.social.instagram %>
-<div id="instagram-embed">
+<div id="instagram-embed" style="min-height: 450px;">
   <blockquote class="instagram-media" data-instgrm-permalink="<%= instagram["url"] %>?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:100%; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);">
       <div style="padding:16px;">
           <a href="<%= instagram["url"] %>?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank">
@@ -52,5 +52,34 @@
         </p>
       </div>
   </blockquote>
-  <script async src="https://www.instagram.com/embed.js"></script>
+  <script>
+    (() => {
+      const container = document.getElementById("instagram-embed");
+      if (!container) return;
+
+      const loadInstagramEmbed = () => {
+        if (window.instgrm?.Embeds?.process) {
+          window.instgrm.Embeds.process();
+          return;
+        }
+        const script = document.createElement("script");
+        script.src = "https://www.instagram.com/embed.js";
+        script.async = true;
+        document.body.appendChild(script);
+      };
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            obs.disconnect();
+            loadInstagramEmbed();
+          }
+        }, { rootMargin: "300px" });
+
+        observer.observe(container);
+      } else {
+        loadInstagramEmbed();
+      }
+    })();
+  </script>
 </div>

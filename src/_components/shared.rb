@@ -9,7 +9,7 @@ module Shared
 
       @strategy = Willamette.navbar(
         self,
-        logo: "/images/PnP_logo_bw.png",
+        logo: resized_image_path("images/PnP_logo.png", width: 75),
         logo_alt: "Punk N Poultry - God Save The Farm",
         search: true,
         site_title: metadata.title,

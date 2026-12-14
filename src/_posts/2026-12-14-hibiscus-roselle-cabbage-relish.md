@@ -23,13 +23,13 @@ You can adjust the sugar to suit your taste. We prefer ours on the savory side, 
 
 4 cups green or red cabbage, shredded (For us, this is one whole cabbage head)
 
-1/2 cup dehydrated roselle calyces [^1]
+&frac12; cup dehydrated roselle calyces [^1]
 
-1/2 medium red onion, thinly sliced
+&frac12; medium red onion, thinly sliced
 
-1/2 cup apple cider vinegar (ACV)
+&frac12; cup apple cider vinegar (ACV)
 
-1/4 cup water
+&frac14; cup water
 
 4 tbsp brown sugar
 
@@ -41,9 +41,9 @@ You can adjust the sugar to suit your taste. We prefer ours on the savory side, 
 
 1 sprig Rosemary (optional)
 
-1/2 tsp black pepper
+&frac12; tsp black pepper
 
-3/4 tsp salt
+&frac34; tsp salt
 
 ---
 

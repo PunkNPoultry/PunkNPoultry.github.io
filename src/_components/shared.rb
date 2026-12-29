@@ -15,6 +15,7 @@ module Shared
         site_title: metadata.title,
         nav_links: [
           Willamette.link(title: t("nav.blog"), url: "/blog"),
+          Willamette.link(title: t("nav.recipe"), url: "/recipes"),
           Willamette.link(title: t("nav.about"), url: "/about"),
           # Willamette.link(icon: "mastodon", icon_family: "brands", icon_label: "Mastodon", title: nil, url: "https://mastodon.social"),
         ]
@@ -39,6 +40,7 @@ module Shared
         description: metadata.description,
         explore_links:[
           Willamette.link(title: t("nav.blog"), url: "/blog"),
+          Willamette.link(title: t("nav.recipe"), url: "/recipes"),
           Willamette.link(title: t("nav.about"), url: "/about"),
           # Willamette.link(icon: "mastodon", icon_family: "brands", icon_label: "Mastodon", title: nil, url: "https://mastodon.social"),
         ],

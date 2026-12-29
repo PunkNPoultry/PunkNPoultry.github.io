@@ -1,0 +1,84 @@
+<article class="recipe-card" id="<%= recipe_id %>">
+  <wa-card
+    appearance="filled-outlined"
+    <%= "with-media" if image_path %>
+  >
+    <% if image_path %>
+      <div slot="media" class="recipe-media wa-frame:landscape">
+        <img
+          src="<%= image_path %>"
+          alt="<%= image_alt %>"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+    <% end %>
+
+    <header slot="header">
+      <% if tags.any? %>
+        <div class="recipe-tags">
+          <% tags.each do |tag| %>
+            <wa-badge variant="brand"><%= tag %></wa-badge>
+          <% end %>
+        </div>
+      <% end %>
+
+      <h1><%= title %></h1>
+
+      <% if description %>
+        <p><%= description %></p>
+      <% end %>
+    </header>
+
+    <% if facts.any? %>
+      <dl class="recipe-facts">
+        <% facts.each do |label, value| %>
+          <div>
+            <dt><%= label %></dt>
+            <dd><%= value %></dd>
+          </div>
+        <% end %>
+      </dl>
+    <% end %>
+
+    <% if tab_sections.any? %>
+      <wa-tab-group active="<%= tab_sections.first.slug %>">
+        <% tab_sections.each do |section| %>
+          <wa-tab panel="<%= section.slug %>">
+            <%= section.title %>
+          </wa-tab>
+        <% end %>
+
+        <% tab_sections.each do |section| %>
+          <wa-tab-panel name="<%= section.slug %>">
+            <h3 class="recipe-section-print"><%= section.title %></h3>
+            <%= rendered_markdown(section.markdown) %>
+          </wa-tab-panel>
+        <% end %>
+      </wa-tab-group>
+    <% end %>
+
+    <% notes_sections.each do |section| %>
+      <wa-details summary="<%= section.title %>" icon-placement="start">
+        <%= rendered_markdown(section.markdown) %>
+      </wa-details>
+
+      <section class="recipe-notes-print">
+        <h2><%= section.title %></h2>
+        <%= rendered_markdown(section.markdown) %>
+      </section>
+    <% end %>
+
+    <% if show_print %>
+      <div slot="footer" class="recipe-actions">
+        <wa-button
+          variant="brand"
+          data-recipe-print="<%= recipe_id %>"
+        >
+          <wa-icon slot="start" name="print"></wa-icon>
+          Print
+        </wa-button>
+      </div>
+    <% end %>
+  </wa-card>
+</article>

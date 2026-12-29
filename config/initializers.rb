@@ -115,6 +115,12 @@ Bridgetown.configure do |config|
     enabled true
   end
 
+  collections do
+    recipes do
+      output true
+    end
+  end
+
   init :"willamette"
   init :"bridgetown-feed"
 end
